@@ -1,4 +1,4 @@
-# dock.py - blind docking with Vina (uses the files made by convert.py)
+# dock.py - blind docking with Vina (uses protein.pdbqt and ligand.pdbqt)
 
 import subprocess
 
@@ -6,7 +6,7 @@ padding = 10   # extra space (angstroms) around the protein
 
 # ---------- STEP 1: find the box that covers the whole protein ----------
 xs, ys, zs = [], [], []
-for line in open("protein_A.pdb"):
+for line in open("protein.pdbqt"):
     if line.startswith("ATOM"):
         xs.append(float(line[30:38]))
         ys.append(float(line[38:46]))
